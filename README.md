@@ -6,6 +6,14 @@ La buena noticia es que **toda la estructura HTML ya está terminada** y el arch
 
 ---
 
+## 🎯 Vista previa del resultado esperado
+
+Así es como debería verse tu aplicación una vez completados todos los pasos de CSS y JavaScript:
+
+![Vista previa del resultado final](preview.jpg)
+
+---
+
 ## ⬇️ Cómo descargar este proyecto
 
 Tienes dos formas de tener este proyecto en tu computador:
