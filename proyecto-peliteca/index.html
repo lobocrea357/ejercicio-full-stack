@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Peliteca: explora, busca y guarda tus películas favoritas usando la API de TMDB." />
+  <title>Peliteca · Explora películas</title>
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+
+  <header class="cabecera">
+    <a class="logo" href="#" aria-label="Peliteca, inicio">🎬 Peli<span>teca</span></a>
+
+    <form class="buscador" id="buscador" role="search">
+      <label class="sr-only" for="input-busqueda">Buscar películas</label>
+      <input id="input-busqueda" type="search" placeholder="Buscar películas…  (presiona / )" autocomplete="off" />
+    </form>
+
+    <nav class="acciones">
+      <button type="button" id="btn-explorar" class="tab activo">Explorar</button>
+      <button type="button" id="btn-favoritos" class="tab">❤ Favoritas <span id="contador-fav" class="contador">0</span></button>
+      <button type="button" id="btn-tema" class="icono" aria-label="Cambiar tema">🌓</button>
+    </nav>
+  </header>
+
+  <main class="principal">
+    <section class="filtros" id="filtros" aria-label="Filtros">
+      <label>Género
+        <select id="select-genero"><option value="">Todos</option></select>
+      </label>
+      <label>Ordenar por
+        <select id="select-orden">
+          <option value="popularity.desc">Más populares</option>
+          <option value="vote_average.desc">Mejor valoradas</option>
+          <option value="primary_release_date.desc">Más recientes</option>
+          <option value="revenue.desc">Mayor recaudación</option>
+        </select>
+      </label>
+      <p class="nota-filtros" id="nota-filtros" hidden>Los filtros se aplican al explorar, no al buscar por nombre.</p>
+    </section>
+
+    <h1 class="titulo-seccion" id="titulo-seccion">Películas populares</h1>
+
+    <div id="estado" class="estado" aria-live="polite"></div>
+    <section id="grilla" class="grilla" aria-label="Resultados"></section>
+    <nav id="paginacion" class="paginacion" aria-label="Paginación"></nav>
+  </main>
+
+  <dialog id="detalle" class="detalle" aria-label="Detalle de la película"></dialog>
+
+  <footer class="pie">
+    <p>Este producto utiliza la API de TMDB pero no está avalado ni certificado por TMDB.</p>
+    <p>Proyecto de portafolio · HTML, CSS y JavaScript puro</p>
+  </footer>
+
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>
