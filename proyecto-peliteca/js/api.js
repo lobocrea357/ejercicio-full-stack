@@ -1,18 +1,17 @@
 // Capa de acceso a TMDB. Ninguna otra parte de la app usa fetch directamente.
-import { API_KEY, API_BASE, IDIOMA } from "./config.js";
 
 const CLAVE_LS = "peliteca:tmdb-key";
-export const MAX_PAGINAS = 500; // límite de TMDB
+const MAX_PAGINAS = 500; // límite de TMDB
 
-export class ErrorApi extends Error {
+class ErrorApi extends Error {
   constructor(estado, mensaje) {
     super(mensaje);
     this.estado = estado;
   }
 }
 
-export const obtenerClave = () => API_KEY || localStorage.getItem(CLAVE_LS) || "";
-export const guardarClave = (clave) => localStorage.setItem(CLAVE_LS, clave.trim());
+const obtenerClave = () => API_KEY || localStorage.getItem(CLAVE_LS) || "";
+const guardarClave = (clave) => localStorage.setItem(CLAVE_LS, clave.trim());
 
 async function pedir(ruta, params = {}, signal) {
   const clave = obtenerClave();
@@ -42,12 +41,12 @@ async function pedir(ruta, params = {}, signal) {
 }
 
 let cacheGeneros = null;
-export async function obtenerGeneros() {
+async function obtenerGeneros() {
   if (!cacheGeneros) cacheGeneros = (await pedir("/genre/movie/list")).genres;
   return cacheGeneros;
 }
 
-export function explorarPeliculas({ pagina, genero, orden }, signal) {
+function explorarPeliculas({ pagina, genero, orden }, signal) {
   const hoy = new Date().toISOString().slice(0, 10);
   return pedir("/discover/movie", {
     page: pagina,
@@ -59,8 +58,8 @@ export function explorarPeliculas({ pagina, genero, orden }, signal) {
   }, signal);
 }
 
-export const buscarPeliculas = ({ texto, pagina }, signal) =>
+const buscarPeliculas = ({ texto, pagina }, signal) =>
   pedir("/search/movie", { query: texto, page: pagina, include_adult: false }, signal);
 
-export const obtenerDetalle = (id, signal) =>
+const obtenerDetalle = (id, signal) =>
   pedir(`/movie/${id}`, { append_to_response: "credits,videos,similar", include_video_language: "es,en,null" }, signal);

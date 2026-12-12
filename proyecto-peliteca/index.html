@@ -54,6 +54,12 @@
     <p>Proyecto de portafolio · HTML, CSS y JavaScript puro</p>
   </footer>
 
-  <script type="module" src="js/main.js"></script>
+  <!-- Orden importante: cada archivo usa lo que definen los anteriores -->
+  <script src="js/config.js"></script>
+  <script src="js/utils.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/favoritos.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/main.js"></script>
 </body>
 </html>

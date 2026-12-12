@@ -1,7 +1,7 @@
 // Utilidades pequeñas y reutilizables.
 
 /** Crea un elemento del DOM: el("div", {class: "x", onclick: fn}, "texto", otroNodo) */
-export function el(etiqueta, props = {}, ...hijos) {
+function el(etiqueta, props = {}, ...hijos) {
   const nodo = document.createElement(etiqueta);
   for (const [clave, valor] of Object.entries(props)) {
     if (valor === false || valor == null) continue;
@@ -15,7 +15,7 @@ export function el(etiqueta, props = {}, ...hijos) {
 }
 
 /** Retrasa la ejecución hasta que el usuario deja de escribir. */
-export function debounce(fn, espera = 400) {
+function debounce(fn, espera = 400) {
   let id;
   return (...args) => {
     clearTimeout(id);
@@ -23,13 +23,13 @@ export function debounce(fn, espera = 400) {
   };
 }
 
-export const anio = (fecha) => (fecha ? fecha.slice(0, 4) : "—");
+const anio = (fecha) => (fecha ? fecha.slice(0, 4) : "—");
 
-export function duracion(minutos) {
+function duracion(minutos) {
   if (!minutos) return "";
   const h = Math.floor(minutos / 60);
   const m = minutos % 60;
   return h ? `${h}h ${m}m` : `${m}m`;
 }
 
-export const nota = (n) => (n ? n.toFixed(1) : "N/D");
+const nota = (n) => (n ? n.toFixed(1) : "N/D");

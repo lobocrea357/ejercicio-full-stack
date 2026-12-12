@@ -1,6 +1,4 @@
 // Funciones que construyen el HTML. No hacen fetch ni guardan estado.
-import { IMG_BASE } from "./config.js";
-import { el, anio, duracion, nota } from "./utils.js";
 
 const img = (ruta, tam) => `${IMG_BASE}/${tam}${ruta}`;
 
@@ -12,7 +10,7 @@ function botonFavorito(id, esFav) {
   }, esFav ? "❤" : "♡");
 }
 
-export function crearTarjeta(p, esFav) {
+function crearTarjeta(p, esFav) {
   const poster = p.poster_path
     ? el("img", { src: img(p.poster_path, "w342"), alt: `Póster de ${p.title}`, loading: "lazy" })
     : el("div", { class: "sin-poster" }, "🎬");
@@ -28,11 +26,11 @@ export function crearTarjeta(p, esFav) {
   );
 }
 
-export function renderGrilla(contenedor, peliculas, esFavorita) {
+function renderGrilla(contenedor, peliculas, esFavorita) {
   contenedor.replaceChildren(...peliculas.map((p) => crearTarjeta(p, esFavorita(p.id))));
 }
 
-export function renderEsqueletos(contenedor, cantidad = 12) {
+function renderEsqueletos(contenedor, cantidad = 12) {
   contenedor.replaceChildren(
     ...Array.from({ length: cantidad }, () => el("div", { class: "tarjeta esqueleto", "aria-hidden": "true" }))
   );
@@ -51,7 +49,7 @@ function paginasVisibles(actual, total) {
   return resultado;
 }
 
-export function renderPaginacion(contenedor, actual, total) {
+function renderPaginacion(contenedor, actual, total) {
   if (total <= 1) return contenedor.replaceChildren();
   const boton = (texto, pagina, extra = {}) =>
     el("button", { type: "button", dataset: { pagina }, ...extra }, texto);
@@ -67,13 +65,13 @@ export function renderPaginacion(contenedor, actual, total) {
   );
 }
 
-export function renderMensaje(contenedor, icono, titulo, texto, ...extra) {
+function renderMensaje(contenedor, icono, titulo, texto, ...extra) {
   contenedor.replaceChildren(
     el("div", { class: "mensaje" }, el("span", { class: "mensaje-icono" }, icono), el("h2", {}, titulo), el("p", {}, texto), ...extra)
   );
 }
 
-export function renderPedirClave(contenedor, motivo, alGuardar) {
+function renderPedirClave(contenedor, motivo, alGuardar) {
   const input = el("input", { type: "text", placeholder: "Pega tu API Key (v3)", "aria-label": "API Key de TMDB", autocomplete: "off" });
   const formulario = el("form", { class: "form-clave" }, input, el("button", { type: "submit" }, "Guardar y continuar"));
   formulario.addEventListener("submit", (e) => {
@@ -88,7 +86,7 @@ export function renderPedirClave(contenedor, motivo, alGuardar) {
   );
 }
 
-export function renderDetalle(dialogo, d, esFav, alCerrar) {
+function renderDetalle(dialogo, d, esFav, alCerrar) {
   const director = d.credits?.crew?.find((c) => c.job === "Director");
   const reparto = (d.credits?.cast || []).slice(0, 8);
   const trailer = (d.videos?.results || []).find((v) => v.site === "YouTube" && v.type === "Trailer")
@@ -142,6 +140,6 @@ export function renderDetalle(dialogo, d, esFav, alCerrar) {
   );
 }
 
-export function renderDetalleCargando(dialogo) {
+function renderDetalleCargando(dialogo) {
   dialogo.replaceChildren(el("div", { class: "detalle-cargando" }, el("div", { class: "spinner" }), el("p", {}, "Cargando…")));
 }

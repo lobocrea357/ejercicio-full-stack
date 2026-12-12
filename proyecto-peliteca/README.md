@@ -1,6 +1,6 @@
 # 🎬 Peliteca
 
-Explora, busca y guarda tus películas favoritas con datos reales de [TMDB](https://www.themoviedb.org). Proyecto de portafolio en **HTML, CSS y JavaScript puro** (sin frameworks ni build).
+Explora, busca y guarda tus películas favoritas con datos reales de [TMDB](https://www.themoviedb.org). Proyecto de portafolio en **HTML, CSS y JavaScript puro** (sin frameworks, sin build y sin servidor).
 
 ## ✨ Características
 
@@ -18,12 +18,7 @@ Explora, busca y guarda tus películas favoritas con datos reales de [TMDB](http
 
 1. Consigue tu **API Key (v3)** gratis: crea cuenta en TMDB → Configuración → API.
 2. Pégala en `js/config.js` (`API_KEY`) **o déjala vacía**: la app te la pedirá y la guardará solo en tu navegador.
-3. Sirve la carpeta con un servidor local (los módulos ES no funcionan con doble clic):
-   ```bash
-   cd proyecto-peliteca
-   python3 -m http.server 8000
-   ```
-   y abre http://localhost:8000 (o usa la extensión *Live Server* de VS Code).
+3. Abre `index.html` con doble clic. No requiere servidor ni instalar nada.
 
 > ⚠️ Una API key en el frontend es visible para cualquiera. Para un demo público déjala vacía en el repo (o usa una clave que puedas regenerar).
 

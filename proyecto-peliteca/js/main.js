@@ -1,14 +1,4 @@
 // Punto de entrada: maneja el estado (guardado en la URL), los eventos y coordina api + ui.
-import {
-  obtenerGeneros, explorarPeliculas, buscarPeliculas, obtenerDetalle,
-  guardarClave, obtenerClave, ErrorApi, MAX_PAGINAS,
-} from "./api.js";
-import { listarFavoritos, esFavorita, alternarFavorita } from "./favoritos.js";
-import {
-  renderGrilla, renderEsqueletos, renderPaginacion, renderMensaje,
-  renderPedirClave, renderDetalle, renderDetalleCargando,
-} from "./ui.js";
-import { debounce } from "./utils.js";
 
 const $ = (selector) => document.querySelector(selector);
 const dom = {

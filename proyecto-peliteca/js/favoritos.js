@@ -11,11 +11,11 @@ function leer() {
 
 const guardar = (lista) => localStorage.setItem(CLAVE, JSON.stringify(lista));
 
-export const listarFavoritos = () => leer();
-export const esFavorita = (id) => leer().some((p) => p.id === id);
+const listarFavoritos = () => leer();
+const esFavorita = (id) => leer().some((p) => p.id === id);
 
 /** Agrega o quita la película. Devuelve true si quedó como favorita. */
-export function alternarFavorita(pelicula) {
+function alternarFavorita(pelicula) {
   const lista = leer();
   const existe = lista.some((p) => p.id === pelicula.id);
   if (existe) {
