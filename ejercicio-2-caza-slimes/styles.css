@@ -1,0 +1,184 @@
+/* =========================================================
+   CSS YA TERMINADO: solo efectos "complejos".
+   Tu trabajo es en app.js. Lee los comentarios para saber
+   qué clases debes agregar/quitar desde JavaScript.
+   ========================================================= */
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: "Trebuchet MS", Arial, sans-serif;
+  color: #f8fafc;
+  min-height: 100vh;
+  background: radial-gradient(circle at 20% 10%, #4c1d95 0%, transparent 45%),
+              radial-gradient(circle at 80% 90%, #0e7490 0%, transparent 45%),
+              #0f172a;
+  cursor: none;                 /* usamos el martillo en su lugar */
+  overflow-x: hidden;
+}
+button, select { cursor: none; }
+
+.juego { max-width: 520px; margin: 0 auto; padding: 20px 16px 40px; }
+.titulo {
+  text-align: center; font-size: 34px; margin-bottom: 16px;
+  background: linear-gradient(90deg, #a78bfa, #22d3ee, #a78bfa);
+  background-size: 200% auto;
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+  animation: brillo-titulo 4s linear infinite;
+}
+@keyframes brillo-titulo { to { background-position: 200% center; } }
+.ayuda { text-align: center; font-size: 13px; color: #94a3b8; margin-top: 16px; }
+
+/* ---------- HUD ---------- */
+#hud { display: flex; gap: 10px; margin-bottom: 10px; }
+.stat {
+  flex: 1; text-align: center; padding: 8px 4px; border-radius: 14px;
+  background: rgba(255,255,255,.08); backdrop-filter: blur(6px);
+  border: 1px solid rgba(255,255,255,.12);
+}
+.stat small { display: block; font-size: 11px; letter-spacing: 1px; color: #a5b4fc; text-transform: uppercase; }
+.stat strong { font-size: 22px; display: inline-block; }
+
+/* JS: agrega .subir a .stat strong cuando cambie el valor (anímalo y quítalo al terminar) */
+.subir { animation: rebote .35s ease-out; }
+@keyframes rebote { 40% { transform: scale(1.5); color: #fde047; } }
+
+/* JS: agrega .fuego al combo cuando el multiplicador sea x2 o más */
+.fuego strong { color: #fb923c; text-shadow: 0 0 12px #f97316, 0 0 24px #ef4444; animation: llama .5s ease-in-out infinite alternate; }
+@keyframes llama { to { transform: scale(1.15) rotate(-3deg); } }
+
+/* ---------- Barra de tiempo ---------- */
+#barra-tiempo { height: 14px; border-radius: 999px; background: rgba(255,255,255,.12); overflow: hidden; margin-bottom: 18px; }
+.barra-relleno {
+  height: 100%; width: 100%; border-radius: 999px;
+  background: linear-gradient(90deg, #22c55e, #eab308, #ef4444);
+  background-size: 300% 100%; background-position: 0 0;
+  transition: width 1s linear;
+}
+/* JS: agrega .urgente cuando queden 5 segundos o menos */
+.barra-relleno.urgente { background-position: 100% 0; animation: latido .4s ease-in-out infinite alternate; }
+@keyframes latido { to { filter: brightness(1.8) saturate(1.5); } }
+
+/* ---------- Tablero y hoyos ---------- */
+#tablero { display: flex; flex-wrap: wrap; gap: 14px; }
+.hoyo {
+  position: relative; width: calc((100% - 28px) / 3); aspect-ratio: 1;
+  overflow: hidden; border-radius: 18px; background: rgba(0,0,0,.25);
+  border: 2px solid transparent; transition: border-color .15s, background .15s;
+}
+.hoyo:hover { border-color: #22d3ee; background: rgba(34,211,238,.12); }
+
+/* Monticulo de tierra que "tapa" al bicho (efecto de que sale del suelo) */
+.hoyo::after {
+  content: ""; position: absolute; left: 6%; right: 6%; bottom: 0; height: 38%; z-index: 2;
+  border-radius: 50% 50% 0 0 / 70% 70% 0 0;
+  background: radial-gradient(ellipse at 50% 0%, #000 0 30%, #3f2a14 31% 55%, #6b4a28 100%);
+  box-shadow: inset 0 6px 10px rgba(0,0,0,.6);
+}
+/* Letra de la tecla en la esquina */
+.hoyo .tecla {
+  position: absolute; top: 6px; left: 8px; z-index: 3; font-size: 12px; font-weight: bold;
+  color: #cbd5e1; background: rgba(0,0,0,.45); padding: 1px 7px; border-radius: 6px;
+}
+
+/* El bicho vive escondido; JS le agrega .visible para que suba */
+.bicho {
+  position: absolute; left: 0; right: 0; bottom: 14%; z-index: 1;
+  text-align: center; font-size: clamp(38px, 11vw, 62px); line-height: 1;
+  transform: translateY(120%) scale(.8); opacity: 0;
+  transition: transform .18s cubic-bezier(.3, 1.8, .5, 1), opacity .12s;
+  user-select: none; pointer-events: none;
+}
+.bicho.visible { transform: translateY(0) scale(1); opacity: 1; }
+
+/* Tipos: JS agrega .slime, .dorado o .bomba junto con .visible */
+.bicho.dorado { filter: drop-shadow(0 0 10px #facc15) drop-shadow(0 0 22px #f59e0b); animation: girar 1s linear infinite; }
+@keyframes girar { 50% { transform: translateY(0) scale(1.15) rotate(15deg); } }
+.bicho.bomba { filter: drop-shadow(0 0 8px #ef4444); animation: tic .3s ease-in-out infinite alternate; }
+@keyframes tic { to { transform: translateY(0) scale(1.12); } }
+
+/* JS: al golpear, agrega .golpeado (squash) y quítalo al ocultarlo */
+.bicho.golpeado { animation: aplastar .25s ease-out forwards; }
+@keyframes aplastar {
+  0%   { transform: translateY(0) scale(1, 1); }
+  40%  { transform: translateY(8%) scale(1.5, .35); }
+  100% { transform: translateY(120%) scale(.6, .2); opacity: 0; }
+}
+
+/* JS: si el jugador falla (clic en hoyo vacío) agrega .fallo al hoyo un momento */
+.hoyo.fallo { animation: error .3s; border-color: #ef4444; }
+@keyframes error { 25% { transform: translateX(-5px); } 75% { transform: translateX(5px); } }
+
+/* ---------- Controles ---------- */
+#controles { display: flex; gap: 10px; margin-top: 18px; flex-wrap: wrap; }
+#controles select, #controles button {
+  flex: 1; min-width: 120px; padding: 12px; font-size: 15px; font-weight: bold; color: #fff;
+  border-radius: 12px; border: 1px solid rgba(255,255,255,.2); background: rgba(255,255,255,.1);
+}
+#controles button { background: linear-gradient(135deg, #7c3aed, #0891b2); border: none; transition: transform .1s, filter .2s; }
+#controles button:hover { filter: brightness(1.25); transform: translateY(-2px); }
+#controles button:active { transform: scale(.95); }
+#controles option { color: #000; }
+
+/* ---------- Texto flotante (+10, -30) ---------- */
+/* JS: crea un <span class="flotante"> (y agrega .bueno / .malo / .oro), ponlo con left/top
+   y quítalo cuando termine la animación (evento "animationend") */
+#efectos { position: fixed; inset: 0; pointer-events: none; z-index: 50; }
+.flotante {
+  position: absolute; font-size: 26px; font-weight: 900; transform: translate(-50%, -50%);
+  text-shadow: 0 2px 0 #000, 0 0 10px currentColor; animation: subir-y .9s ease-out forwards;
+}
+.flotante.bueno { color: #4ade80; }
+.flotante.oro   { color: #fde047; font-size: 34px; }
+.flotante.malo  { color: #f87171; }
+@keyframes subir-y { to { transform: translate(-50%, -140px) scale(1.4); opacity: 0; } }
+
+/* ---------- Sacudida de pantalla ---------- */
+/* JS: agrega .temblor al <body> cuando explote una bomba y quítalo con animationend */
+body.temblor { animation: temblor .4s; }
+@keyframes temblor {
+  10%, 90% { transform: translate(-3px, 2px); } 20%, 80% { transform: translate(5px, -3px); }
+  30%, 50%, 70% { transform: translate(-8px, 4px); } 40%, 60% { transform: translate(8px, -4px); }
+}
+/* JS: al explotar una bomba también agrega .destello al body un instante */
+body.destello::before {
+  content: ""; position: fixed; inset: 0; z-index: 40; pointer-events: none;
+  background: radial-gradient(circle, rgba(255,255,255,.9), rgba(239,68,68,.6) 60%, transparent);
+  animation: flash .4s ease-out forwards;
+}
+@keyframes flash { to { opacity: 0; } }
+
+/* ---------- Martillo ---------- */
+#cursor-martillo {
+  position: fixed; top: 0; left: 0; z-index: 100; font-size: 46px; pointer-events: none;
+  transform-origin: 80% 80%; transform: translate(-30%, -70%) rotate(-30deg);
+  transition: transform .06s; filter: drop-shadow(0 4px 4px rgba(0,0,0,.5));
+}
+/* JS: agrega .golpe mientras el botón del mouse está presionado */
+#cursor-martillo.golpe { transform: translate(-30%, -70%) rotate(35deg) scale(.9); }
+
+/* ---------- Pantalla de inicio / pausa / fin ---------- */
+#pantalla {
+  position: fixed; inset: 0; z-index: 60; display: flex; align-items: center; justify-content: center;
+  background: rgba(15,23,42,.8); backdrop-filter: blur(8px);
+  opacity: 0; pointer-events: none; transition: opacity .3s;
+}
+/* JS: agrega .visible para mostrarla */
+#pantalla.visible { opacity: 1; pointer-events: auto; }
+.tarjeta-pantalla {
+  text-align: center; padding: 32px 36px; max-width: 360px; border-radius: 24px;
+  background: linear-gradient(160deg, rgba(124,58,237,.5), rgba(8,145,178,.5));
+  border: 1px solid rgba(255,255,255,.25); box-shadow: 0 20px 60px rgba(0,0,0,.6), 0 0 40px rgba(124,58,237,.4);
+  transform: scale(.7) rotate(-4deg); transition: transform .4s cubic-bezier(.3, 1.6, .5, 1);
+}
+#pantalla.visible .tarjeta-pantalla { transform: scale(1) rotate(0); }
+.tarjeta-pantalla h2 { font-size: 30px; margin-bottom: 10px; }
+.tarjeta-pantalla p { color: #e2e8f0; margin-bottom: 20px; white-space: pre-line; }
+.tarjeta-pantalla button {
+  padding: 14px 28px; font-size: 17px; font-weight: bold; color: #fff; border: none; border-radius: 14px;
+  background: linear-gradient(135deg, #f59e0b, #ef4444); box-shadow: 0 6px 0 #991b1b;
+  transition: transform .1s, box-shadow .1s;
+}
+.tarjeta-pantalla button:active { transform: translateY(5px); box-shadow: 0 1px 0 #991b1b; }
+
+@media (max-width: 420px) { .stat strong { font-size: 18px; } .titulo { font-size: 28px; } }

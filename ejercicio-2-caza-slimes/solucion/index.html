@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Caza Slimes</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <!-- Martillo que sigue al mouse (lo mueves tú con JS) -->
+  <div id="cursor-martillo" aria-hidden="true">🔨</div>
+
+  <main class="juego">
+    <h1 class="titulo">👾 Caza Slimes</h1>
+
+    <!-- TODO EL CONTENIDO DE ESTAS CAJAS LO CREAS TÚ CON JAVASCRIPT -->
+    <section id="hud"></section>          <!-- puntos, combo, récord, tiempo -->
+    <div id="barra-tiempo"></div>         <!-- barra de tiempo -->
+    <section id="tablero"></section>      <!-- los 9 hoyos -->
+    <section id="controles"></section>    <!-- dificultad + botones -->
+    <p class="ayuda">Haz clic o usa las teclas Q W E / A S D / Z X C · Espacio = pausa</p>
+  </main>
+
+  <!-- Capa para textos flotantes (+10, -30...) -->
+  <div id="efectos"></div>
+
+  <!-- Pantalla de inicio / pausa / fin -->
+  <div id="pantalla"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
